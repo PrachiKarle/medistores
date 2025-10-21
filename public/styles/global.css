@@ -1,0 +1,33 @@
+.label1 {
+  font-size: medium !important;
+}
+.input1 {
+  width: 65% !important;
+  font-size: small !important;
+  height: 4vh !important;
+}
+
+.input2 {
+  font-size: small !important;
+  height: 4vh !important;
+}
+
+.tr1 th {
+  font-size: small !important;
+  background-color: #778aa2 !important;
+  color: white !important;
+}
+
+
+#fullscreen-button {
+  cursor: pointer;
+}
+
+.active{
+  color: #B66DFF !important;
+  font-weight: 600 !important;
+}
+.active i{
+  color: #B66DFF !important;
+  font-weight: 600 !important;
+}
