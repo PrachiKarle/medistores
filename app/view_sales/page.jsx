@@ -1,22 +1,45 @@
 "use client";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function Page() {
   const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
 
+  //fetch all sales data
   useEffect(() => {
     async function fetchData() {
       try {
-        const res = await axios.get("/api/sales"); // your API endpoint
+        const res = await axios.get("/api/sales");
         setData(res.data);
       } catch (err) {
-        console.log("Error:", err.message);
+        alert("Error:", err.message);
       }
     }
     fetchData();
   }, []);
+
+  //filter data
+  const filterdata = () => {
+    setData(
+      data.filter((val) => {
+        return val.productName == search;
+      })
+    );
+  };
+
+  const deleteSales = async (id) => {
+    try {
+      if (confirm("Are you sure you want to delete sale record")) {
+        const res = await axios.delete(`/api/sales/${id}`);
+        alert(res.data.message);
+        window.location.reload();
+      }
+    } catch (err) {
+      alert(err.message);
+    }
+  };
 
   return (
     <>
@@ -42,11 +65,16 @@ export default function Page() {
                 <input
                   type="search"
                   value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                   className="input1 p-3"
                   style={{ width: "100%" }}
                   placeholder="Search by Product name"
                 />
-                <button className="btn" style={{ backgroundColor: "#3E5985" }}>
+                <button
+                  className="btn"
+                  onClick={filterdata}
+                  style={{ backgroundColor: "#3E5985" }}
+                >
                   <i className="bi bi-search text-light"></i>
                 </button>
               </div>
@@ -55,9 +83,8 @@ export default function Page() {
             {/* Table */}
             <div className="p-3 table-responsive">
               <table className="table table-bordered table-hover text-center">
-                <thead >
+                <thead>
                   <tr className="tr1">
-                    <th>ID</th>
                     <th>Product Name</th>
                     <th>Customer Name</th>
                     <th>Order Date</th>
@@ -67,36 +94,41 @@ export default function Page() {
                     <th>Bill Date</th>
                     <th>Product MRP</th>
                     <th>Product Sale Rate</th>
-                    <th>GST Amount</th>
-                    <th>Discount Amount</th>
-                    <th>Total Amount</th>
+
                     <th>Payment Method</th>
                     <th>Scheme</th>
                     <th>Unit of Measure</th>
-                    <th>Transport ID</th>
+                    <th>Transportion</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.length > 0 ? (
                     data.map((val) => (
                       <tr key={val.id}>
-                        <td>{val.id}</td>
                         <td>{val.productName}</td>
                         <td>{val.customerName}</td>
-                        <td>{val.orderDate}</td>
+                        <td>{new Date(val.orderDate).toLocaleDateString()}</td>
                         <td>{val.orderQuantity}</td>
                         <td>{val.deliveryAddress}</td>
                         <td>{val.billNumber}</td>
-                        <td>{val.billDate}</td>
+                        <td>{new Date(val.billDate).toLocaleDateString()}</td>
                         <td>{val.productMRP}</td>
                         <td>{val.productSaleRate}</td>
-                        <td>{val.gstAmount}</td>
-                        <td>{val.discountAmount}</td>
-                        <td>{val.totalAmount}</td>
+
                         <td>{val.paymentMethod}</td>
                         <td>{val.scheme}</td>
                         <td>{val.unitOfMeasure}</td>
-                        <td>{val.transportId}</td>
+                        <td>{val.transportion}</td>
+                        <td className="d-flex justify-content-around">
+                          <Link href={`/edit_sales?id=${val.id}`}>
+                            <i className="bi bi-pencil-square text-success fw-bold"></i>
+                          </Link>
+                          <i
+                            className="bi bi-trash text-danger fw-bold"
+                            onClick={() => deleteSales(val.id)}
+                          ></i>
+                        </td>
                       </tr>
                     ))
                   ) : (

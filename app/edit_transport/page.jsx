@@ -22,7 +22,7 @@ export default function EditBankInfo() {
       const fetchBank = async () => {
         try {
           const res = await axios.get(`/api/transport/${id}`);
-          setDetails(res.data[0]); // assuming API returns an array
+          setDetails(res.data[0]); 
         } catch (error) {
           console.error("Error fetching bank info:", error);
         }
@@ -38,7 +38,7 @@ export default function EditBankInfo() {
     try {
       const res = await axios.put(`/api/transport/${id}`, details);
       alert(res.data.message);
-      router.push("/transport"); // redirect back after update
+      router.push("/transport"); 
     } catch (error) {
       console.error("Update failed:", error.response?.data || error.message);
     }

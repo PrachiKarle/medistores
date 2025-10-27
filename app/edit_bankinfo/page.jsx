@@ -24,8 +24,9 @@ export default function EditBankInfo() {
       const fetchBank = async () => {
         try {
           const res = await axios.get(`/api/bank/${id}`);
-          setBankInfo(res.data[0]); // assuming API returns an array
-        } catch (error) {
+          setBankInfo(res.data[0]);
+        } 
+        catch (error) {
           console.error("Error fetching bank info:", error);
         }
       };
@@ -39,13 +40,13 @@ export default function EditBankInfo() {
     setBankInfo({ ...bankInfo, [name]: value });
   };
 
-  // Handle form submit (PUT request)
+  // Handle form submit 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const res = await axios.put(`/api/bank/${id}`, bankInfo);
       alert(res.data.message);
-      router.push("/bankinfo"); // redirect back after update
+      router.push("/bankinfo"); 
     } catch (error) {
       console.error("Update failed:", error.response?.data || error.message);
     }
@@ -72,8 +73,8 @@ export default function EditBankInfo() {
                 required
               >
                 <option value="">select party</option>
-                <option value="party1">party1</option>
-                <option value="party2">party2</option>
+                <option value="party1">Party1</option>
+                <option value="party2">Party2</option>
               </select>
             </div>
             <div className="col-lg-4 col-md-6 col-12 p-2 d-flex justify-content-between">

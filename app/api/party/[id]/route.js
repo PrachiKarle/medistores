@@ -1,45 +1,64 @@
-import { connectToDB } from "@/lib/db";
 import { NextResponse } from "next/server";
+import { connectToDB } from "@/lib/db";
 
-export async function GET(req, context) {
+export async function GET(request, context) {
   try {
-    const { id } = await context.params;
-    if (!id) {
-      return NextResponse({ error: "ID is not found!!" });
-    }
+    const { id } = context.params;
     const db = await connectToDB();
-    const [rows] = await db.query("select* from partydetails where id=?", [id]);
-    return NextResponse(rows);
-  } catch (error) {
-    return NextResponse({ error: error.message });
-  }
-}
+    const [rows] = await db.query("SELECT * FROM partydetails WHERE id = ?", [id]);
 
-export async function DELETE(req, context) {
-  try {
-    const { id } = await context.params;
-    if (!id) {
-      return NextResponse({ error: "ID is not found" });
+    if (rows.length === 0) {
+      return NextResponse.json({ error: "Party not found" }, { status: 404 });
     }
-    const db = await connectToDB();
-    await db.query("delete from partydetails where id=?", [id]);
-    return NextResponse({ message: "Party detail deleted!!" });
+
+    return NextResponse.json(rows[0]);
   } catch (error) {
-    return NextResponse({ error: error.message });
+    console.error("Error fetching party:", error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
 
 
-export async function PUT(req,context){
+
+
+export async function DELETE(request, context) {
+  try {
+    const { id } = context.params;
+
+    if (!id) {
+      throw new Error("ID is not found!!");
+    }
+
+    const db = await connectToDB();
+    const [result] = await db.query("DELETE FROM partydetails WHERE id = ?", [
+      id,
+    ]);
+
+    if (result.affectedRows === 0) {
+      return NextResponse.json(
+        { message: "No record found with this ID." },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ message: "Deleted successfully!" });
+  } catch (error) {
+    console.log("Delete Error:", error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
+
+
+export async function PUT(request,context){
   try{
-    const {id}=await context.params;
+    const {id}= context.params;
     if (!id) {
-      return NextResponse({ error: "ID is not found" });
+      return NextResponse.json({ error: "ID is not found" });
     }
      
 
     const db=await connectToDB();
-    const body=await req.json();
+    const body=await request.json();
     const values = [
       body.firmnm,
       body.firstnm,
@@ -66,9 +85,11 @@ export async function PUT(req,context){
     await db.query(`update partydetails set firmName=?, firstName=?, middleName=?, lastName=?, email=?, faxNumber=?, phoneNumber=?,
         drugLicenseNumber=?, drugLicenseExpiry=?, gstnNumber=?, foodLicenseNumber=?,
         panNumber=?, address=?, scheme=?, discount=?, activeParty=?, customerType=?, city=?,
-        openingBalance=?, closingBalance=? where id=?`,values)
+        openingBalance=?, closingBalance=? where id=?`,values);
+    
+    return NextResponse.json({message:"Party detail updated!!"});
   }
   catch(error){
-    return NextResponse({error:error.message});
+    return NextResponse.json({message:error.message});
   }
 }

@@ -6,20 +6,20 @@ export async function GET(req, context) {
     const db = await connectToDB();
     const { id } = await context.params;
     const [rows] = await db.query("select* from salesdetails where id=?", [id]);
-    return NextResponse.json(rows);
+    return NextResponse.json(rows[0]);
   } catch (err) {
-    return NextResponse.json({ error: err.message });
+    return NextResponse.json({ message: err.message });
   }
 }
 
 export async function DELETE(req, context) {
   try {
     const db = await connectToDB();
-    const { id } = await context.params;
+    const { id } = context.params;
     await db.query("delete from salesdetails where id=?", [id]);
     return NextResponse.json({ message: "Sales detail deleted!!" });
   } catch (err) {
-    return NextResponse.json({ error: err.message });
+    return NextResponse.json({ message: err.message });
   }
 }
 
@@ -44,9 +44,11 @@ export async function PUT(req, context) {
       body.tranpt,
       id
     ];
-    await db.query("update salesdetails set prodNm=?,custNm=?,oDate=?,oQuant=?,delAdd=?,billNo=?,bDate=?,mrp=?,saleRate=?,payMeth=?,scheme=?,measure=?,tranpt=? where id=?",values);
-    return NextResponse({message:"Updated Successfully!"});
+    await db.query(`update salesdetails set productName=?, customerName=?, orderDate=?, orderQuantity=?, deliveryAddress=?,
+        billNumber=?, billDate=?, productMRP=?, productSaleRate=?,
+        paymentMethod=?, scheme=?, unitOfMeasure=?, transportion=? where id=?`,values);
+    return NextResponse.json({message:"Updated Successfully!"});
   } catch (err) {
-    return NextResponse.json({ error: err.message });
+    return NextResponse.json({ message: err.message });
   }
 }

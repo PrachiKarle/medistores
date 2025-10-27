@@ -7,8 +7,13 @@ export default function BankDetails() {
   //bank details data
   const [bankData, setData] = useState([]);
   async function fetchData() {
+    try{
     var d = await axios.get("/api/bank");
     setData(d.data);
+    }
+    catch(err){
+      console.log(err);
+    }
   }
   useEffect(() => {
     fetchData();
@@ -74,7 +79,7 @@ export default function BankDetails() {
                     required
                   >
                     <option value="">Select Party</option>
-                    <option value="Party1">Party1</option>
+                    <option value="party1">Party1</option>
                   </select>
                 </div>
                 <div className="col-lg-4 col-md-6 col-12 p-2 d-flex justify-content-between">

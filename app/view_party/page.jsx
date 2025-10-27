@@ -1,10 +1,13 @@
 "use client";
 import axios from "axios";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Page() {
   const [data, setData] = useState([]);
+  const [search, setSearch] = useState("");
 
+  //data 
   useEffect(() => {
     async function fetchdata() {
       try {
@@ -17,40 +20,70 @@ export default function Page() {
     fetchdata();
   }, []);
 
+  //filter by name
+  const filterdata = () => {
+    setData(
+      data.filter((val) => {
+        return val.firstName == search;
+      })
+    );
+  };
+
+
+  //delete 
+  const deleteParty=async(id)=>{
+     if (confirm("Are you sure you want to delete this product?")) {
+      try {
+        const res = await axios.delete(`/api/party/${id}`);
+        alert(res.data.message);
+        window.location.reload();
+      } catch (error) {
+        console.log("Delete failed:", error.response?.data || error.message);
+      }
+    }
+  }
+
   return (
     <>
       <div
-        className="p-0 d-flex"
+        className="row p-0"
         style={{
           width: "100%",
           backgroundColor: "#F2EDF3",
           minHeight: "100vh",
         }}
       >
-        <div className="d-lg-block d-none" style={{ width: "15%" }}></div>
-        <div className="p-5" style={{ backgroundColor: "#F2EDF3" }}>
-          <div className="m-0 p-0 container-fluid" style={{ backgroundColor: "white" }}>
+        <div className="col-lg-2 d-lg-block d-none "></div>
+        <div
+          className="col-lg-10 col-12 p-3 py-5"
+          style={{ backgroundColor: "#F2EDF3" }}
+        >
+          <div className="row m-0 p-0" style={{ backgroundColor: "white" }}>
+            {/* Header */}
             <div className="p-3 bg-primary row m-0">
               <h5 className="text-light col-md-6 col-12">Customers List</h5>
               <div className="form-group d-flex align-items-center justify-content-center col-md-6 col-12 m-0 p-0">
                 <input
                   type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                   className="input1 p-3"
                   style={{ width: "100%" }}
-                  placeholder="Search by customer name"
-                  required
+                  placeholder="Search by Customer Name"
                 />
-                <button className="btn" style={{ backgroundColor: "#3E5985" }}>
+                <button
+                  className="btn"
+                  onClick={filterdata}
+                  style={{ backgroundColor: "#3E5985" }}
+                >
                   <i className="bi bi-search text-light"></i>
                 </button>
               </div>
             </div>
 
-            <div className="p-3">
-              <table
-                className="table table-bordered table-hover table-responsive"
-                width="100%"
-              >
+            {/* table */}
+            <div className="p-3 table-responsive">
+              <table className="table table-bordered table-hover text-center">
                 <thead>
                   <tr className="tr1">
                     <th>firmName </th>
@@ -97,8 +130,16 @@ export default function Page() {
                         <td>{val.city}</td>
                         <td>{val.openingBalance}</td>
                         <td>{val.closingBalance}</td>
-                        <td></td>
-                        <td></td>
+
+                        <td className="d-flex justify-content-between">
+                          <Link href={`/edit_party?id=${val.id}`}>
+                            <i className="bi bi-pencil-square text-success fw-bold"></i>
+                          </Link>
+                          <i
+                            className="bi bi-trash text-danger fw-bold"
+                            onClick={() => deleteParty(val.id)}
+                          ></i>
+                        </td>
                       </tr>
                     );
                   })}

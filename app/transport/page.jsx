@@ -7,10 +7,17 @@ export default function Transport() {
   //transport details data
   const [d, setD] = useState([]);
 
+  const [search, setSearch] = useState("");
+
   useEffect(() => {
     async function fetchData() {
-      var d = await axios.get("/api/transport");
-      setD(d.data);
+      try {
+        var d = await axios.get("/api/transport");
+        setD(d.data);
+        console.log("Data fetched Successfully");
+      } catch (err) {
+        console.log(err.message);
+      }
     }
     fetchData();
   }, []);
@@ -48,6 +55,10 @@ export default function Transport() {
       }
     }
   };
+
+  const filterdata=()=>{
+    setD(d.filter((val)=>{return val.transportNm==search}));
+  }
   return (
     <>
       <div
@@ -60,7 +71,10 @@ export default function Transport() {
       >
         <div className="d-lg-block d-none" style={{ width: "15%" }}></div>
         <div className="p-5" style={{ backgroundColor: "#F2EDF3" }}>
-          <div className="container-fluid m-0 p-4" style={{ backgroundColor: "white" }}>
+          <div
+            className="container-fluid m-0 p-4"
+            style={{ backgroundColor: "white" }}
+          >
             <h5>Transport Details</h5>
 
             <form onSubmit={handler}>
@@ -153,13 +167,18 @@ export default function Transport() {
                     Transport Details List
                   </h5>
                 </div>
-                <div className="col-md-6 col-12">
+                <div className="col-md-6 col-12 d-flex">
                   <input
                     type="text"
-                    style={{ height: "30px" }}
-                    placeholder="Search By Product Name"
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                    }}
+                    placeholder="Search By Transport Name"
                     className="form-control text-secondary"
                   />
+                  <button onClick={filterdata} className="btn btn-secondary">
+                    <i className="bi bi-search"></i>
+                  </button>
                 </div>
               </div>
               <div className="row m-0 p-md-3 p-0">
@@ -169,42 +188,17 @@ export default function Transport() {
                 >
                   <thead>
                     <tr className="tr1">
-                      <th
-                        className="fw-normal"
-                        style={{ border: "1px solid white" }}
-                      >
-                        City
-                      </th>
-                      <th
-                        className="fw-normal"
-                        style={{ border: "1px solid white" }}
-                      >
-                        Transport Name
-                      </th>
-                      <th
-                        className="fw-normal"
-                        style={{ border: "1px solid white" }}
-                      >
-                        Address
-                      </th>
-                      <th
-                        className="fw-normal"
-                        style={{ border: "1px solid white" }}
-                      >
-                        Transport Type
-                      </th>
-                      <th
-                        className="fw-normal"
-                        style={{ border: "1px solid white" }}
-                      >
-                        Action
-                      </th>
+                      <th>City</th>
+                      <th>Transport Name</th>
+                      <th>Address</th>
+                      <th>Transport Type</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {d.map((val, i) => {
+                    {d.map((val) => {
                       return (
-                        <tr>
+                        <tr key={val.id}>
                           <td>{val.city}</td>
                           <td>{val.transportNm}</td>
                           <td>{val.address}</td>

@@ -36,36 +36,13 @@ export default function Products() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
     try {
-      await axios.post("/api/products", prodData);
+      e.preventDefault();
       console.log(prodData);
+      const res=await axios.post("/api/products", prodData);
+      alert(res.data.message);
       alert("Product added successfully!");
-      // setProd({
-      //   prodNm: "",
-      //   desc: "",
-      //   sciNm: "",
-      //   batchno: "",
-      //   mrp: "",
-      //   sellrate: "",
-      //   manufacturer: "",
-      //   manudate: "",
-      //   expdate: "",
-      //   drugcontent: "",
-      //   packdesc: "",
-      //   replace: "",
-      //   discount: "",
-      //   dpprod: "",
-      //   quant: "",
-      //   maxquant: "",
-      //   minquant: "",
-      //   drug: "",
-      //   unit: "",
-      //   catid: "",
-      //   calc: "",
-      //   srmethod: "",
-      //   hsn: "",
-      // });
+
       window.location.reload();
     } catch (err) {
       console.error(err);
@@ -119,7 +96,7 @@ export default function Products() {
                     name="prodNm"
                     onChange={handleChange}
                     placeholder="Product Name"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                   />
                 </div>
                 <div className="col-lg-4 col-sm-6 col-12 d-flex justify-content-between my-3">
@@ -128,7 +105,7 @@ export default function Products() {
                     type="text"
                     onChange={handleChange}
                     name="desc"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Description"
                   />
                 </div>
@@ -139,7 +116,7 @@ export default function Products() {
                     name="sciNm"
                     onChange={handleChange}
                     placeholder="Scientific Name"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                   />
                 </div>
 
@@ -149,7 +126,7 @@ export default function Products() {
                     type="text"
                     name="batchno"
                     onChange={handleChange}
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Batch Number"
                   />
                 </div>
@@ -159,7 +136,7 @@ export default function Products() {
                     type="text"
                     name="mrp"
                     onChange={handleChange}
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="MRP"
                   />
                 </div>
@@ -169,7 +146,7 @@ export default function Products() {
                     type="text"
                     name="sellrate"
                     onChange={handleChange}
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Sell Rate"
                   />
                 </div>
@@ -177,7 +154,7 @@ export default function Products() {
                   <label>Manufacturer</label>
                   <input
                     type="text"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     name="manufacturer"
                     onChange={handleChange}
                     placeholder="Manufacturer"
@@ -187,7 +164,7 @@ export default function Products() {
                   <label>Manufacture Date</label>
                   <input
                     type="date"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     name="manudate"
                     onChange={handleChange}
                     placeholder="Manufacture Date"
@@ -199,7 +176,7 @@ export default function Products() {
                     type="date"
                     name="expdate"
                     onChange={handleChange}
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Expiry Date"
                   />
                 </div>
@@ -207,7 +184,7 @@ export default function Products() {
                   <label>Drug Content</label>
                   <input
                     type="text"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     name="drugcontent"
                     onChange={handleChange}
                     placeholder="Drug Content"
@@ -217,7 +194,7 @@ export default function Products() {
                   <label>Packing Description</label>
                   <input
                     type="text"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     name="packdesc"
                     onChange={handleChange}
                     placeholder="Packing Description"
@@ -229,6 +206,7 @@ export default function Products() {
                     <input
                       type="radio"
                       value="Yes"
+                      className="ms-2"
                       onChange={handleChange}
                       name="replace"
                     />{" "}
@@ -237,6 +215,7 @@ export default function Products() {
                       type="radio"
                       name="replace"
                       value="No"
+                      className="mx-2"
                       onChange={handleChange}
                     />{" "}
                     No
@@ -249,6 +228,7 @@ export default function Products() {
                       type="radio"
                       value="Yes"
                       name="discount"
+                      className="ms-2"
                       onChange={handleChange}
                     />{" "}
                     Yes
@@ -256,6 +236,7 @@ export default function Products() {
                       type="radio"
                       name="discount"
                       value="No"
+                      className="mx-2"
                       onChange={handleChange}
                     />{" "}
                     No
@@ -268,6 +249,7 @@ export default function Products() {
                       type="radio"
                       name="dpprod"
                       value="Yes"
+                      className="ms-2"
                       onChange={handleChange}
                     />{" "}
                     Yes
@@ -275,6 +257,7 @@ export default function Products() {
                       type="radio"
                       value="No"
                       name="dpprod"
+                      className="mx-2"
                       onChange={handleChange}
                     />{" "}
                     No
@@ -286,7 +269,7 @@ export default function Products() {
                     type="text"
                     name="quant"
                     onChange={handleChange}
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Available Quantity"
                   />
                 </div>
@@ -297,7 +280,7 @@ export default function Products() {
                     type="text"
                     onChange={handleChange}
                     name="maxquant"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Max Sales Quantity"
                   />
                 </div>
@@ -307,7 +290,7 @@ export default function Products() {
                     type="text"
                     onChange={handleChange}
                     name="minquant"
-                    className="p-2 text-secondary input1"
+                    className="p-2 text-secondary form-control input1"
                     placeholder="Min Sales Quantity"
                   />
                 </div>
@@ -317,7 +300,7 @@ export default function Products() {
                     name="drug"
                     onChange={handleChange}
                     id=""
-                    className="p-1 text-secondary input1"
+                    className="text-secondary form-control input1 p-0 px-2"
                   >
                     <option value=""></option>
                     <option value="1">1</option>
@@ -331,7 +314,7 @@ export default function Products() {
                     name="unit"
                     onChange={handleChange}
                     id=""
-                    className="p-1 text-secondary input1"
+                    className="text-secondary form-control input1 p-0 px-2"
                   >
                     <option value=""></option>
                     <option value="0">0</option>
@@ -345,7 +328,7 @@ export default function Products() {
                     name="catid"
                     onChange={handleChange}
                     id=""
-                    className="p-1 text-secondary input1"
+                    className="text-secondary form-control input1 p-0 px-2"
                   >
                     <option value=""></option>
                     <option value="1">1</option>
@@ -359,7 +342,7 @@ export default function Products() {
                     name="calc"
                     onChange={handleChange}
                     id=""
-                    className="p-1 text-secondary input1"
+                    className="text-secondary form-control input1 p-0 px-2"
                   >
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -371,7 +354,7 @@ export default function Products() {
                   <select
                     name="srmethod"
                     onChange={handleChange}
-                    className="p-1 text-secondary input1"
+                    className="text-secondary form-control input1 p-0 px-2"
                   >
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -384,7 +367,7 @@ export default function Products() {
                     name="hsn"
                     onChange={handleChange}
                     id=""
-                    className="p-1 text-secondary input1"
+                    className="text-secondary form-control input1 p-0 px-2"
                   >
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -392,9 +375,9 @@ export default function Products() {
                 </div>
               </div>
               <div className="row m-0 p-0 form-group my-2 d-flex justify-content-center align-items-center">
-                <div className="col-lg-4 col-sm-6 col-12">
+                <div className="col-lg-4 col-md-8 col-12">
                   <div className="row m-0 p-0">
-                    <div className="col-md-4 col-sm-6 col-12 p-3 m-sm-0 m-auto">
+                    <div className="col-lg-6 col-md-8 col-12 p-3 m-sm-0 m-auto">
                       <button
                         type="submit"
                         className="btn btn-outline-dark px-4 py-2"
@@ -402,7 +385,7 @@ export default function Products() {
                         Add
                       </button>
                     </div>
-                    <div className="col-md-4 col-sm-6 col-12 p-3 m-sm-0 m-auto">
+                    <div className="col-lg-4 col-sm-6 col-12 p-3 m-sm-0 m-auto">
                       <Link href="/view_prod">
                         <button
                           type="button"
@@ -412,7 +395,7 @@ export default function Products() {
                         </button>
                       </Link>
                     </div>
-                    <div className="col-md-4 col-sm-6 col-12 p-3 m-sm-0 m-auto">
+                    <div className="col-lg-4 col-sm-6 col-12 p-3 m-sm-0 m-auto">
                       <button
                         type="button"
                         onClick={handleReset}

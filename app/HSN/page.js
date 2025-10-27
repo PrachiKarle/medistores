@@ -1,10 +1,13 @@
 "use client";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function HSN() {
   const [data, setData] = useState({ hsncat: "", hsnval: "" });
   const [hsnList, setHsnList] = useState([]);
+
+  const [search,setSearch]=useState("");
 
   //  Fetch HSN data
   useEffect(() => {
@@ -26,37 +29,42 @@ export default function HSN() {
     try {
       await axios.post("/api/hsn", data);
       alert("HSN added successfully!");
-      setData({ hsncat: "", hsnval: "" });
       fetchHsn();
+      window.location.reload();
     } catch (err) {
       console.error("Post error:", err);
       alert("Failed to add HSN");
     }
   };
 
+  //delete hsn
   const deleteHSN = async (id) => {
-  try {
-    await axios.delete(`/api/hsn?id=${id}`);
-    alert("HSN deleted successfully!");
-    fetchHsn(); // refresh the list
-  } catch (err) {
-    console.error("Delete error:", err);
-    alert("Failed to delete HSN");
+    try {
+      await axios.delete(`/api/hsn?id=${id}`);
+      alert("HSN deleted successfully!");
+      fetchHsn();
+    } catch (err) {
+      console.error("Delete error:", err);
+      alert("Failed to delete HSN");
+    }
+  };
+
+
+  //filter by hsn category
+  const filterdata=()=>{
+    setHsnList(hsnList.filter((val)=>{return val.hsnCategory==search}));
   }
-};
-
-
   return (
     <div
       className="p-0 d-flex"
-      style={{ width: "100%", backgroundColor: "#F2EDF3",minHeight:"100vh" }}
+      style={{ width: "100%", backgroundColor: "#F2EDF3", minHeight: "100vh" }}
     >
       <div className="d-lg-block d-none" style={{ width: "15%" }}></div>
-      <div className="p-md-5 p-2 container-fluid" style={{ backgroundColor: "#F2EDF3" }}>
-        <div
-          className="m-0 p-md-4 p-2"
-          style={{ backgroundColor: "white" }}
-        >
+      <div
+        className="p-md-5 p-2 container-fluid"
+        style={{ backgroundColor: "#F2EDF3" }}
+      >
+        <div className="m-0 p-md-4 p-2" style={{ backgroundColor: "white" }}>
           <h5>HSN Details</h5>
 
           <form onSubmit={handler}>
@@ -103,15 +111,18 @@ export default function HSN() {
           <div className="col-12 m-0 p-0 bg-light">
             <div className="row m-0 p-0 bg-primary">
               <div className="col-md-6 col-12 p-2 px-4 text-light d-flex align-items-center">
-                <h6>Transport Details List</h6>
+                <h6>HSN Details List</h6>
               </div>
-              <div className="col-md-6 col-12 p-2">
+              <div className="col-md-6 col-12 p-2 d-flex">
                 <input
-                  type="search"
-                  name=""
-                  className="form-control input2 text-secondary"
-                  placeholder="Search By Product Names"
+                  type="search" 
+                  name="category" onChange={(e)=>setSearch(e.target.value)}
+                  className="form-control text-secondary"
+                  placeholder="Search By HSN Category"
                 />
+                
+                <button type="button" onClick={filterdata} className="btn btn-secondary"><i className="bi bi-search"></i></button>
+                
               </div>
             </div>
 
@@ -121,27 +132,9 @@ export default function HSN() {
               <table className="table table-bordered table-hover table-responsive">
                 <thead>
                   <tr className="tr1">
-                    <th
-                      style={{
-                        width: "50%",
-                      }}
-                    >
-                      HSN Category
-                    </th>
-                    <th
-                      style={{
-                        width: "25%",
-                      }}
-                    >
-                      Values
-                    </th>
-                    <th
-                      style={{
-                        width: "25%",
-                      }}
-                    >
-                      Actions
-                    </th>
+                    <th>HSN Category</th>
+                    <th>Values</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
 
@@ -151,8 +144,16 @@ export default function HSN() {
                       <tr key={item.id}>
                         <td>{item.hsnCategory}</td>
                         <td>{item.hsnValue}</td>
-                        <td className="text-center" onClick={()=>deleteHSN(item.id)}>
-                          <i className="bi bi-archive text-danger fw-bold"></i>
+
+                        <td className="text-center d-flex justify-content-around">
+                          <Link href={`/edit_hsn?id=${item.id}`}>
+                            {" "}
+                            <i className="bi bi-pencil-square text-success fw-bold"></i>
+                          </Link>
+                          <i
+                            className="bi bi-archive text-danger fw-bold"
+                            onClick={() => deleteHSN(item.id)}
+                          ></i>
                         </td>
                       </tr>
                     ))

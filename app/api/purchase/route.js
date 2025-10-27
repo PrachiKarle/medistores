@@ -5,9 +5,9 @@ export async function GET(req) {
   try {
     const db = await connectToDB();
     const [rows] = await db.query("SELECT* FROM purchasedetails");
-    return Response.json(rows);
+    return NextResponse.json(rows);
   } catch (err) {
-    return Response.json({ error: err.message });
+    return NextResponse.json({ error: err.message });
   }
 }
 
@@ -15,8 +15,13 @@ export async function POST(req) {
   try {
     const db = await connectToDB();
     const body = await req.json();
+    
     await db.query(
-      "insert into purchasedetails(productName,	customerName,	orderDate,	orderQuantity,	deliveryAddress,	billNumber,	billDate,	productMRP,	productSaleRate,	gstAmount,discountAmount,	totalAmount,	paymentMethod,	scheme,	unitOfMeasure,	transportId	) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      `INSERT INTO purchasedetails (
+        productName, customerName, orderDate, orderQuantity, deliveryAddress,
+        billNumber, billDate, productMRP, productSaleRate,
+        paymentMethod, scheme, unitOfMeasure, transportion
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         body.prodNm,
         body.custNm,
@@ -33,8 +38,8 @@ export async function POST(req) {
         body.tranpt,
       ]
     );
-    return NextResponse({message:"Purchase detail added!"});
+    return NextResponse.json({ message: "Sales detail added!" });
   } catch (err) {
-    return Response.json({ error: err.message });
+    return NextResponse.json({ message: err.message });
   }
 }
